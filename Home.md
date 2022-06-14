@@ -6,8 +6,8 @@ There is a tension between the freedom to make improvements and backwards compat
 
 Unless we document otherwise, please:
 
-* Avoid adding into `namespace Kokkos`.
-* Avoid adding/removing/modifying macros starting with `KOKKOS_`.
+* Avoid adding into `namespace Kokkos`
+* Avoid adding/removing/modifying macros starting with `KOKKOS_`
 
 This minimizes the chances that either Kokkos or user code is inadvertently broken by future changes.  
 
@@ -28,6 +28,7 @@ The public supported interface for Kokkos is:
 While the implementation details may change, the Kokkos Team puts its best effort into limiting changes to either having no functional behavioral differences (apart from bug fixes), or if they must, are changed with compile-time (preferred) or run-time warning and a suitable deprecation period (if possible).
 
 The experimentally support interface for Kokkos is in
+
 * `namespace Kokkos::Experimental` 
 
 This namespace houses experimental features that are not yet ready for prime time.  The feature may be incomplete, and the interface may change between releases.  The intent is to eventually move them into the top level namespace Kokkos (with a suitable deprecation period where they are both in `namespace Kokkos` and `namespace Kokkos::Experimental`).  If you need the functionality (e.g., a new backend), you may use it knowing that you may have to change your code for newer minor releases of Kokkos (and eventually will have to change your code when it moves to the top-level Kokkos namespace). 
@@ -49,31 +50,25 @@ Occasionally the Kokkos Team needs to remove things for overall improvements to 
 
 The following are public headers:
 
-Kokkos_Core.hpp
+    Kokkos_Core.hpp
 
-If a header is not public, please do not directly `#include` it.
+If a header is not public, please do not directly `#include` it.  It is not guaranteed to work now or continue to work in the future.
 
-Other rights the Kokkos Team reserves for itself:
-Add new names and entities to namespace Kokkos, including but not limited to:
-* Functions (this includes new member functions and overloads to existing functions)
-* Enumerations
-* Namespaces
-* Aliases (using, typedef, etc.)
-* Classes (struct/class/union)
-* Concepts
-* Variables
+### Other rights the Kokkos Team reserves
+
+* Add new names and entities to `namespace Kokkos`, including but not limited to:
+  * Functions (this includes new member functions and overloads to existing functions)
+  * Enumerations
+  * Namespaces
+  * Aliases (`using`, `typedef`, etc.)
+  * Classes (`struct`/`class`/`union`)
+  * Concepts
+  * Variables
 * Add new default arguments to functions and templates
 * Change return-types of functions in compatible ways (void to anything, etc).
 * Make changes to existing interfaces in a fashion that will be backward compatible, if those interfaces are solely used to instantiate types and invoke functions. Implementation details (the primary name of a type, the implementation details for a function callable) may not be depended upon.
 
-Generally, avoid doing things like:
-Take the address of entities in namespace Kokkos.
-For instance, if you take the address of a function and either the overload set changes, a default argument is added/removed, your code could break.
-A better way is to wrap the function you want to call in a lambda and takes its address.
+### Miscellaneous future proofing
 
-Similarly, templated classes may have more template parameters than what is documented.
-
-using namespace Kokkos;
-using namespace Kokkos::Experimental;
-
-These may cause clashes with things in other namespaces.
+* Avoid taking the address of a function or variable in `namespace Kokkos`
+* Avoid `using namespace` declarations (`using namespace Kokkos;`, `using namespace Kokkos::Experimental;`)
